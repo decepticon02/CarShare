@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Passenger Dashboard</title>
+   <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="dashboard">
+    <h1>Welcome, Passenger!</h1>
+    <p>You can search and join available drives here.</p>
+
+    <!-- Search Field -->
+    <input type="text" id="searchDrive" placeholder="Search drives (from/to)" />
+
+    <!-- List of Drives -->
+    <h2>Available Drives</h2>
+    <ul id="availableDrivesList" class="drives-list">
+      <li>No drives available yet.</li>
+    </ul>
+
+    <!-- Logout -->
+    <button id="logoutBtn">Logout</button>
+  </div>
+
+  <script src="pages/passenger/passenger.js"></script>
+</body>
+</html>
