@@ -14,6 +14,13 @@
     <!-- Add Drive Button -->
     <button id="addDriveBtn">+ Add New Drive</button>
 
+    <form id="addDriveForm" style="display: none; margin-top: 20px;">
+      <input type="text" id="from" placeholder="From" required />
+      <input type="text" id="to" placeholder="To" required />
+      <input type="date" id="date" required />
+      <input type="number" id="seats" placeholder="Available Seats" min="1" required />
+      <button type="submit">Save Drive</button>
+    </form>
     <!-- List of Drives -->
     <h2>Your Drives</h2>
     <ul id="driverDrivesList" class="drives-list">

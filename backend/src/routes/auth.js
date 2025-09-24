@@ -10,6 +10,32 @@ auth.post("/login", async (req, res, next) =>{
     try{
         const {username, password} = req.body;
 
+        //provere za testove
+        if(!username){
+            return res.status(400).json({
+                success: false,
+                message: "Username is required"
+            });
+        }
+        if(!password){
+            return res.status(400).json({
+                success: false,
+                message: "Password is required"
+            });
+        }
+
+        if(password.length < 5){
+            return res.status(400).json({
+                success: false,
+                message: "Password must be at least 5 characters long"
+            });
+        }
+
+        /// kraj provera za testove
+        
+        
+        
+        
         const user = await User.findOne({username});
         if(!user){
             return res.status(401).json({
@@ -88,6 +114,9 @@ auth.post("/logout", (req, res) => {
 auth.post("/signup", async (req , res, next) =>{
     try{
         const{username, password, phone, email, role} = req.body;
+
+
+        // provera za testove
         if (!username || !password || !phone || !email || !role) {
             return res.status(400).json({ 
                 success: false,
@@ -95,6 +124,38 @@ auth.post("/signup", async (req , res, next) =>{
             });
         }
 
+        if(username.length < 3){
+            return res.status(400).json({
+                success: false, 
+                message: "Username must be at least 3 characters long"
+            });
+        }
+        if(password.length < 6){
+            return res.status(400).json({
+                success: false,
+                message: "Password must be at least 6 characters long"
+            });
+        }
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if(!emailRegex.test(email)){
+            return res.status(400).json({   
+                success: false,
+                message: "Please enter a valid email address"
+            });
+        }
+        const phoneRegex = /^\d{8,}$/;
+        if(!phoneRegex.test(phone)){
+            return res.status(400).json({   
+                success: false,
+                message: "Phone must be at least 8 digits"
+            });
+        }
+        
+
+
+        /// kraj provere za testove
+
+        //da li postoji korisnik sa tim username-om
         const existingUser = await User.findOne({username});
         if(existingUser){
             return res.status(400).json({
@@ -128,5 +189,26 @@ auth.post("/signup", async (req , res, next) =>{
     }
    
 });
+auth.get("/me", async (req, res) => {
+  try {
+    const token = req.cookies?.token || req.query.token;
+    if (!token) return res.status(401).json({ success: false, message: "Not authenticated" });
 
+    const payload = jwt.verify(token, JWT_SECRET);
+    const user = await User.findById(payload.id, "-password").lean();
+    if (!user) return res.status(404).json({ success: false, message: "User not found" });
+
+    res.json({ success: true, user });
+  } catch (err) {
+    console.error("/me error:", err.message || err);
+    return res.status(401).json({ success: false, message: "Invalid or expired token" });
+  }
+});
+
+// /api/logout - clears cookie
+auth.post("/logout", (req, res) => {
+  // Clear cookie for path "/" (match how you set it)
+  res.clearCookie("token", { path: "/" });
+  res.json({ success: true, message: "Logged out" });
+});
 module.exports = auth;

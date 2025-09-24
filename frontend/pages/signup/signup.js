@@ -10,8 +10,8 @@ form.addEventListener("submit", async (e) => {
   const phone = document.getElementById("phone").value.trim();
   const email = document.getElementById("email").value.trim();
   const role = document.getElementById("role").value;
-
-  // ---- Validation ----
+/*
+ 
   if (username.length < 3) {
     message.textContent = "Username must be at least 3 characters.";
     return;
@@ -28,7 +28,7 @@ form.addEventListener("submit", async (e) => {
     return;
   }
 
-  const phoneRegex = /^\d{8,}$/; // only digits, at least 8
+  const phoneRegex = /^\d{8,}$/; 
   if (!phoneRegex.test(phone)) {
     message.textContent = "Phone must be at least 8 digits.";
     return;
@@ -38,8 +38,8 @@ form.addEventListener("submit", async (e) => {
     message.textContent = "Please select your role.";
     return;
   }
-
-  // ---- Send to server ----
+*/
+  
   const userData = { username, password, phone, email, role };
 
   try {
@@ -63,5 +63,5 @@ form.addEventListener("submit", async (e) => {
 });
 
 backBtn.addEventListener("click", () => {
-  window.location.href = "/"; // back to login page
+  window.location.href = "/"; 
 });

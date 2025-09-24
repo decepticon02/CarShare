@@ -41,6 +41,6 @@ const passengerRoutes = require("./routes/passenger");
 app.use("/driver", driverRoutes);
 app.use("/passenger",passengerRoutes);
 
-
-
+const newDriveRoute = require("./routes/add_drive");
+app.use("/api/drives", newDriveRoute);
 module.exports = app;
