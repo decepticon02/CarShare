@@ -35,12 +35,12 @@ const auth = require("./routes/auth");
 app.use("/api",auth);
 
 
-const driverRoutes = require("./routes/driver");
-const passengerRoutes = require("./routes/passenger");
+const driverRoutes = require("./routes/routes_driver");
+const passengerRoutes = require("./routes/routes_passenger");
 
 app.use("/driver", driverRoutes);
 app.use("/passenger",passengerRoutes);
 
 const newDriveRoute = require("./routes/add_drive");
-app.use("/api/drives", newDriveRoute);
+app.use("/drives", newDriveRoute);
 module.exports = app;

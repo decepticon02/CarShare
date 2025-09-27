@@ -192,3 +192,58 @@ h1, h2 {
 #backToLogin:hover {
   background: #0056b3;
 }
+
+
+#addDriveForm {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 400px;
+  margin: 20px auto;
+  padding: 20px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background: #fafafa;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+#addDriveForm input,
+#addDriveForm button {
+  padding: 10px 12px;
+  font-size: 14px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  width: 100%; /* force full width stacking */
+}
+
+#addDriveForm input:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 4px rgba(0, 123, 255, 0.3);
+}
+
+/* only buttons row stays horizontal */
+#addDriveForm .form-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+#addDriveForm .form-actions button {
+  width: auto; /* buttons don’t stretch full width */
+}
+
+#cancelDriveBtn {
+  background-color: #ccc;
+  color: #333;
+  border: none;
+  padding: 10px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+#cancelDriveBtn:hover {
+  background-color: #999;
+}

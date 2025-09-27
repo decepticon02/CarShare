@@ -19,12 +19,15 @@
       <input type="text" id="to" placeholder="To" required />
       <input type="date" id="date" required />
       <input type="number" id="seats" placeholder="Available Seats" min="1" required />
-      <button type="submit">Save Drive</button>
+      <div class="form-actions">
+        <button type="submit">Save Drive</button>
+        <button type="button" id="cancelBtn">Cancel</button>
+      </div>
     </form>
     <!-- List of Drives -->
     <h2>Your Drives</h2>
     <ul id="driverDrivesList" class="drives-list">
-      <li>No drives yet. Add one above!</li>
+      
     </ul>
 
     <!-- Logout -->
